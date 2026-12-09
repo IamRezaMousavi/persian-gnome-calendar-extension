@@ -21,6 +21,12 @@ import {EventSource} from './eventSource.js';
 import {dateFormat, toPersianDigit} from './utils.js';
 
 
+// GNOME 48 added St.BoxLayout:orientation and deprecated :vertical; GNOME 51 removed
+// :vertical, and an unknown construct property throws, so pick whichever this Shell has.
+const VERTICAL = GObject.Object.find_property.call(St.BoxLayout, 'orientation')
+    ? {orientation: Clutter.Orientation.VERTICAL}
+    : {vertical: true};
+
 const PANEL_FORMAT_KEY = 'panel-format';
 const USE_PERSIAN_DIGIT = 'panel-persian-number';
 
@@ -49,7 +55,7 @@ class TodayButton extends St.Button {
         });
 
         const hbox = new St.BoxLayout({
-            vertical: true,
+            ...VERTICAL,
             x_expand: true,
         });
         this.child = hbox;
@@ -109,7 +115,7 @@ class EventsSection extends St.Button {
             x_expand: true,
             child: new St.BoxLayout({
                 style_class: 'events-box',
-                vertical: true,
+                ...VERTICAL,
                 x_expand: true,
             }),
         });
@@ -127,7 +133,7 @@ class EventsSection extends St.Button {
 
         this._eventsList = new St.BoxLayout({
             style_class: 'events-list',
-            vertical: true,
+            ...VERTICAL,
             x_expand: true,
         });
         this.child.add_child(this._eventsList);
@@ -190,7 +196,7 @@ class EventsSection extends St.Button {
         for (let event of events) {
             const box = new St.BoxLayout({
                 style_class: 'event-box',
-                vertical: true,
+                ...VERTICAL,
             });
 
             let eventStyle = 'event-summary pevent-summary';
@@ -323,7 +329,7 @@ class DateMenuButton extends PanelMenu.Button {
         vbox.add_child(this._calendar);
 
         const displaysBox = new St.BoxLayout({
-            vertical: true,
+            ...VERTICAL,
             x_expand: true,
             style_class: 'datemenu-displays-box',
         });
