@@ -11,10 +11,10 @@ import {
 } from './events.js';
 
 
-const GREGORIAN_EVENT_ACTIVE_KEY = 'gregorian-events-active';
-const PERSIAN_EVENT_ACTIVE_KEY = 'persian-events-active';
-const HIJRI_EVENT_ACTIVE_KEY = 'hijri-events-active';
-const INTERNATIONAL_EVENT_ACTIVE_KEY = 'international-events-active';
+const EVENTS_GREGORIAN_ACTIVE = 'events-gregorian-active';
+const EVENTS_PERSIAN_ACTIVE = 'events-persian-active';
+const EVENTS_HIJRI_ACTIVE = 'events-hijri-active';
+const EVENTS_INTERNATIONAL_ACTIVE = 'events-international-active';
 
 // Repository for appointments/events - e.g. the contents of a calendar
 
@@ -25,15 +25,15 @@ export const EventSource = GObject.registerClass({
         super._init();
         this.settings = settings;
 
-        this.settings.connect(`changed::${GREGORIAN_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
-        this.settings.connect(`changed::${PERSIAN_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
-        this.settings.connect(`changed::${HIJRI_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
-        this.settings.connect(`changed::${INTERNATIONAL_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${EVENTS_GREGORIAN_ACTIVE}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${EVENTS_PERSIAN_ACTIVE}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${EVENTS_HIJRI_ACTIVE}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${EVENTS_INTERNATIONAL_ACTIVE}`, this._onSettingsChange.bind(this));
 
-        this.gregorianEventsActive = this.settings.get_boolean(GREGORIAN_EVENT_ACTIVE_KEY);
-        this.persianEventsActive = this.settings.get_boolean(PERSIAN_EVENT_ACTIVE_KEY);
-        this.hijriEventsActive = this.settings.get_boolean(HIJRI_EVENT_ACTIVE_KEY);
-        this.internationalEventsActive = this.settings.get_boolean(INTERNATIONAL_EVENT_ACTIVE_KEY);
+        this.gregorianEventsActive = this.settings.get_boolean(EVENTS_GREGORIAN_ACTIVE);
+        this.persianEventsActive = this.settings.get_boolean(EVENTS_PERSIAN_ACTIVE);
+        this.hijriEventsActive = this.settings.get_boolean(EVENTS_HIJRI_ACTIVE);
+        this.internationalEventsActive = this.settings.get_boolean(EVENTS_INTERNATIONAL_ACTIVE);
 
         this._gregorianEvents = new GregorianEvents();
         this._persianEvents = new PersianEvents();
@@ -42,10 +42,10 @@ export const EventSource = GObject.registerClass({
     }
 
     _onSettingsChange() {
-        this.gregorianEventsActive = this.settings.get_boolean(GREGORIAN_EVENT_ACTIVE_KEY);
-        this.persianEventsActive = this.settings.get_boolean(PERSIAN_EVENT_ACTIVE_KEY);
-        this.hijriEventsActive = this.settings.get_boolean(HIJRI_EVENT_ACTIVE_KEY);
-        this.internationalEventsActive = this.settings.get_boolean(INTERNATIONAL_EVENT_ACTIVE_KEY);
+        this.gregorianEventsActive = this.settings.get_boolean(EVENTS_GREGORIAN_ACTIVE);
+        this.persianEventsActive = this.settings.get_boolean(EVENTS_PERSIAN_ACTIVE);
+        this.hijriEventsActive = this.settings.get_boolean(EVENTS_HIJRI_ACTIVE);
+        this.internationalEventsActive = this.settings.get_boolean(EVENTS_INTERNATIONAL_ACTIVE);
     }
 
     getEvents(_begin, _end) {

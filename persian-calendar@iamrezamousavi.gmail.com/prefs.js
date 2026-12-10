@@ -6,6 +6,20 @@ import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+const INDICATOR_VISIBLE = 'indicator-visible';
+const INDICATOR_POSITION = 'indicator-position';
+const INDICATOR_INDEX = 'indicator-index';
+
+const PANEL_DATE_FORMAT = 'panel-date-format';
+const PANEL_PERSIAN_DIGITS = 'panel-persian-digits';
+
+const CAL_PERSIAN_WEEKDAY = 'calendar-persian-weekday';
+const CAL_PERSIAN_DIGITS = 'calendar-persian-digits';
+
+const EVENTS_GREGORIAN_ACTIVE = 'events-gregorian-active';
+const EVENTS_PERSIAN_ACTIVE = 'events-persian-active';
+const EVENTS_HIJRI_ACTIVE = 'events-hijri-active';
+const EVENTS_INTERNATIONAL_ACTIVE = 'events-international-active';
 
 export default class PersianCalendarPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
@@ -25,13 +39,13 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         indicatorGroup.add(showIndicatorRow);
 
 
-        // Create the switch and bind its value to the `show-indicator` key
+        // Create the switch and bind its value to the `INDICATOR_VISIBLE` key
         const showIndicatorSwitch = new Gtk.Switch({
-            active: settings.get_boolean('show-indicator'),
+            active: settings.get_boolean(INDICATOR_VISIBLE),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'show-indicator',
+            INDICATOR_VISIBLE,
             showIndicatorSwitch,
             'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -45,13 +59,13 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         indicatorGroup.add(indicatorPosRow);
 
         const indicatorPos = new Gtk.ComboBoxText({
-            active: settings.get_string('indicator-position'),
+            active: settings.get_string(INDICATOR_POSITION),
         });
         indicatorPos.append('left', 'left');
         indicatorPos.append('center', 'center');
         indicatorPos.append('right', 'right');
         settings.bind(
-            'indicator-position',
+            INDICATOR_POSITION,
             indicatorPos,
             'active-id',
             Gio.SettingsBindFlags.DEFAULT
@@ -65,8 +79,8 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         indicatorIndexAdjustment.set_upper(99);
         indicatorIndexAdjustment.set_step_increment(1);
         indicatorIndex.set_adjustment(indicatorIndexAdjustment);
-        indicatorIndex.set_value(settings.get_int('indicator-index'));
-        settings.bind('indicator-index', indicatorIndex, 'value', Gio.SettingsBindFlags.DEFAULT);
+        indicatorIndex.set_value(settings.get_int(INDICATOR_INDEX));
+        settings.bind(INDICATOR_INDEX, indicatorIndex, 'value', Gio.SettingsBindFlags.DEFAULT);
 
         indicatorPosRow.add_suffix(indicatorIndex);
 
@@ -82,21 +96,21 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         localeGroup.add(panelFormatRow);
 
         const panelFormat = new Gtk.Entry();
-        panelFormat.set_text(settings.get_string('panel-format'));
+        panelFormat.set_text(settings.get_string(PANEL_DATE_FORMAT));
         panelFormat.connect('changed', innerFormat => {
-            settings.set_string('panel-format', innerFormat.text);
+            settings.set_string(PANEL_DATE_FORMAT, innerFormat.text);
         });
         panelFormatRow.add_suffix(panelFormat);
 
-        const panelPersianDigitRow = new Adw.ActionRow({title: 'Use Persian Digit on panel'});
+        const panelPersianDigitRow = new Adw.ActionRow({title: 'Use Persian Digits in panel'});
         localeGroup.add(panelPersianDigitRow);
 
         const panelPersianDigitSwitch = new Gtk.Switch({
-            active: settings.get_boolean('panel-persian-number'),
+            active: settings.get_boolean(PANEL_PERSIAN_DIGITS),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'panel-persian-number',
+            PANEL_PERSIAN_DIGITS,
             panelPersianDigitSwitch,
             'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -108,11 +122,11 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         localeGroup.add(calPersianWeekdayRow);
 
         const calPersianWeekdaySwitch = new Gtk.Switch({
-            active: settings.get_boolean('calendar-persian-weekday'),
+            active: settings.get_boolean(CAL_PERSIAN_WEEKDAY),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'calendar-persian-weekday',
+            CAL_PERSIAN_WEEKDAY,
             calPersianWeekdaySwitch,
             'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -120,15 +134,15 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         calPersianWeekdayRow.add_suffix(calPersianWeekdaySwitch);
         calPersianWeekdayRow.activatable_widget = calPersianWeekdaySwitch;
 
-        const persianCalNumRow = new Adw.ActionRow({title: 'Use Persian Number in Calendar'});
+        const persianCalNumRow = new Adw.ActionRow({title: 'Use Persian Digits in Calendar'});
         localeGroup.add(persianCalNumRow);
 
         const persianCalNum = new Gtk.Switch({
-            active: settings.get_boolean('calendar-persian-number'),
+            active: settings.get_boolean(CAL_PERSIAN_DIGITS),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'calendar-persian-number',
+            CAL_PERSIAN_DIGITS,
             persianCalNum,
             'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -149,11 +163,11 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         eventsGroup.add(gregorianEventsRow);
 
         const gregorianEventsSwitch = new Gtk.Switch({
-            active: settings.get_boolean('gregorian-events-active'),
+            active: settings.get_boolean(EVENTS_GREGORIAN_ACTIVE),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'gregorian-events-active',
+            EVENTS_GREGORIAN_ACTIVE,
             gregorianEventsSwitch,
             'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -165,11 +179,11 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         eventsGroup.add(persianEventRow);
 
         const persianEventsSwitch = new Gtk.Switch({
-            active: settings.get_boolean('persian-events-active'),
+            active: settings.get_boolean(EVENTS_PERSIAN_ACTIVE),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'persian-events-active',
+            EVENTS_PERSIAN_ACTIVE,
             persianEventsSwitch,
             'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -181,11 +195,11 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         eventsGroup.add(hijriEventsRow);
 
         const hijriEventsSwitch = new Gtk.Switch({
-            active: settings.get_boolean('hijri-events-active'),
+            active: settings.get_boolean(EVENTS_HIJRI_ACTIVE),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'hijri-events-active',
+            EVENTS_HIJRI_ACTIVE,
             hijriEventsSwitch,
             'active',
             Gio.SettingsBindFlags.DEFAULT
@@ -197,11 +211,11 @@ export default class PersianCalendarPreferences extends ExtensionPreferences {
         eventsGroup.add(internationalEventRow);
 
         const internationalEventsSwitch = new Gtk.Switch({
-            active: settings.get_boolean('international-events-active'),
+            active: settings.get_boolean(EVENTS_INTERNATIONAL_ACTIVE),
             valign: Gtk.Align.CENTER,
         });
         settings.bind(
-            'international-events-active',
+            EVENTS_INTERNATIONAL_ACTIVE,
             internationalEventsSwitch,
             'active',
             Gio.SettingsBindFlags.DEFAULT

@@ -2,7 +2,7 @@
 <schemalist>
   <schema id="org.gnome.shell.extensions.PersianCalendar" path="/org/gnome/shell/extensions/PersianCalendar/">
 
-    <key name="show-indicator" type="b">
+    <key name="indicator-visible" type="b">
       <default>true</default>
     </key>
     <key name="indicator-position" type="s">
@@ -14,36 +14,36 @@
       <summary>Indicator position in selected area</summary>
     </key>
 
-    <key name="panel-format" type="s">
+    <key name="panel-date-format" type="s">
       <default>"d mmmm yyyy"</default>
       <summary>Panel date format</summary>
     </key>
-    <key name="panel-persian-number" type="b">
+    <key name="panel-persian-digits" type="b">
       <default>true</default>
-      <summary>Use persian digit in top panel</summary>
+      <summary>Use persian digits in top panel</summary>
     </key>
     <key name="calendar-persian-weekday" type="b">
       <default>true</default>
       <summary>Use persian digit in calendar weekday</summary>
     </key>
-    <key name="calendar-persian-number" type="b">
+    <key name="calendar-persian-digits" type="b">
       <default>true</default>
-      <summary>Use persian digit in calendar day</summary>
+      <summary>Use persian digits in calendar day</summary>
     </key>
 
-    <key name="gregorian-events-active" type="b">
+    <key name="events-gregorian-active" type="b">
       <default>true</default>
       <summary>Show Gregorian Events</summary>
     </key>
-    <key name="persian-events-active" type="b">
+    <key name="events-persian-active" type="b">
       <default>true</default>
       <summary>Show Persian Events</summary>
     </key>
-    <key name="hijri-events-active" type="b">
+    <key name="events-hijri-active" type="b">
       <default>true</default>
       <summary>Show Hijri Events</summary>
     </key>
-    <key name="international-events-active" type="b">
+    <key name="events-international-active" type="b">
       <default>true</default>
       <summary>Show International World Events</summary>
     </key>

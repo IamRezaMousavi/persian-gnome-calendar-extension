@@ -27,8 +27,8 @@ const VERTICAL = GObject.Object.find_property.call(St.BoxLayout, 'orientation')
     ? {orientation: Clutter.Orientation.VERTICAL}
     : {vertical: true};
 
-const PANEL_FORMAT_KEY = 'panel-format';
-const USE_PERSIAN_DIGIT = 'panel-persian-number';
+const PANEL_DATE_FORMAT = 'panel-date-format';
+const PANEL_PERSIAN_DIGITS = 'panel-persian-digits';
 
 function _isToday(date) {
     let now = new PersianDate();
@@ -269,10 +269,10 @@ class DateMenuButton extends PanelMenu.Button {
     _init(settings) {
         this.settings = settings;
 
-        this.settings.connect(`changed::${PANEL_FORMAT_KEY}`, this._onSettingsChange.bind(this));
-        this.settings.connect(`changed::${USE_PERSIAN_DIGIT}`, this._onSettingsChange.bind(this));
-        this.displayFormat = this.settings.get_string(PANEL_FORMAT_KEY);
-        this.usePersianDigit = this.settings.get_boolean(USE_PERSIAN_DIGIT);
+        this.settings.connect(`changed::${PANEL_DATE_FORMAT}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${PANEL_PERSIAN_DIGITS}`, this._onSettingsChange.bind(this));
+        this.displayFormat = this.settings.get_string(PANEL_DATE_FORMAT);
+        this.usePersianDigit = this.settings.get_boolean(PANEL_PERSIAN_DIGITS);
 
         let hbox;
 
@@ -376,8 +376,8 @@ class DateMenuButton extends PanelMenu.Button {
     }
 
     _onSettingsChange() {
-        this.displayFormat = this.settings.get_string(PANEL_FORMAT_KEY);
-        this.usePersianDigit = this.settings.get_boolean(USE_PERSIAN_DIGIT);
+        this.displayFormat = this.settings.get_string(PANEL_DATE_FORMAT);
+        this.usePersianDigit = this.settings.get_boolean(PANEL_PERSIAN_DIGITS);
         this._updateCalendarDisplay();
     }
 

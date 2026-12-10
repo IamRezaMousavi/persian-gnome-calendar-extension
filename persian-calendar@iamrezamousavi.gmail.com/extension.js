@@ -25,6 +25,10 @@ import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/ex
 
 import {DateMenuButton} from './dateMenu.js';
 
+const INDICATOR_VISIBLE = 'indicator-visible';
+const INDICATOR_POSITION = 'indicator-position';
+const INDICATOR_INDEX = 'indicator-index';
+
 export default class PersianCalendar extends Extension {
     enable() {
         this.settings = this.getSettings();
@@ -32,17 +36,17 @@ export default class PersianCalendar extends Extension {
         this._indicator = new DateMenuButton(this.settings);
 
         this.settings.bind(
-            'show-indicator',
+            INDICATOR_VISIBLE,
             this._indicator,
             'visible',
             Gio.SettingsBindFlags.DEFAULT
         );
 
-        this.indicator_position_sig = this.settings.connect('changed::indicator-position', () => {
+        this.indicator_position_sig = this.settings.connect(`changed::${INDICATOR_POSITION}`, () => {
             this.disable();
             this.enable();
         });
-        this.indicator_index_sig = this.settings.connect('changed::indicator-index', () => {
+        this.indicator_index_sig = this.settings.connect(`changed::${INDICATOR_INDEX}`, () => {
             this.disable();
             this.enable();
         });
@@ -50,8 +54,8 @@ export default class PersianCalendar extends Extension {
         Main.panel.addToStatusArea(
             this.uuid,
             this._indicator,
-            this.settings.get_int('indicator-index'),
-            this.settings.get_string('indicator-position')
+            this.settings.get_int(INDICATOR_INDEX),
+            this.settings.get_string(INDICATOR_POSITION)
         );
     }
 
