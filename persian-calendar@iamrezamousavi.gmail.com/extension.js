@@ -47,24 +47,6 @@ export default class PersianCalendar extends Extension {
             this.enable();
         });
 
-        // TODO: clean binds
-        this.g_events_sig = this.settings.connect('changed::gregorian-events-active', () => {
-            this.disable();
-            this.enable();
-        });
-        this.p_events_sig = this.settings.connect('changed::persian-events-active', () => {
-            this.disable();
-            this.enable();
-        });
-        this.h_events_sig = this.settings.connect('changed::hijri-events-active', () => {
-            this.disable();
-            this.enable();
-        });
-        this.int_events_sig = this.settings.connect('changed::international-events-active', () => {
-            this.disable();
-            this.enable();
-        });
-
         Main.panel.addToStatusArea(
             this.uuid,
             this._indicator,

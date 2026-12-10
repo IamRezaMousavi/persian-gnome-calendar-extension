@@ -25,6 +25,11 @@ export const EventSource = GObject.registerClass({
         super._init();
         this.settings = settings;
 
+        this.settings.connect(`changed::${GREGORIAN_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${PERSIAN_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${HIJRI_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
+        this.settings.connect(`changed::${INTERNATIONAL_EVENT_ACTIVE_KEY}`, this._onSettingsChange.bind(this));
+
         this.gregorianEventsActive = this.settings.get_boolean(GREGORIAN_EVENT_ACTIVE_KEY);
         this.persianEventsActive = this.settings.get_boolean(PERSIAN_EVENT_ACTIVE_KEY);
         this.hijriEventsActive = this.settings.get_boolean(HIJRI_EVENT_ACTIVE_KEY);
