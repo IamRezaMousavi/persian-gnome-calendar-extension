@@ -69,23 +69,6 @@ export default class PersianCalendar extends Extension {
             this.indicator_index_sig = null;
         }
 
-        if (this.g_events_sig) {
-            this.settings.disconnect(this.g_events_sig);
-            this.g_events_sig = null;
-        }
-        if (this.p_events_sig) {
-            this.settings.disconnect(this.p_events_sig);
-            this.p_events_sig = null;
-        }
-        if (this.h_events_sig) {
-            this.settings.disconnect(this.h_events_sig);
-            this.h_events_sig = null;
-        }
-        if (this.int_events_sig) {
-            this.settings.disconnect(this.int_events_sig);
-            this.int_events_sig = null;
-        }
-
         this._indicator.destroy();
         this._indicator = null;
 
